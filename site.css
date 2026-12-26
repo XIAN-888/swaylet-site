@@ -1,0 +1,91 @@
+:root {
+  font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+  --ink:#11287e;
+  --blue:#143cc1;
+  --red:#cc2238;
+  --line:rgba(18,53,170,.26);
+  --page:#edf5ff;
+  --text:#243655;
+  --paper:#fff5c9;
+  color:var(--ink);
+  background:var(--page);
+  text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+body {margin:0; min-height:100vh; display:flex; flex-direction:column; overflow-wrap:anywhere}
+body:lang(ko) {word-break:keep-all}
+img {display:block; height:auto}
+h1,h2,p,figure {margin:0}
+.wrap {width:min(89%,70rem); margin-inline:auto}
+a {text-decoration:none; color:inherit; display:inline-flex; align-items:center; min-height:44px}
+a:hover,summary:hover {color:var(--blue)}
+:focus-visible {outline:.16rem solid var(--blue); outline-offset:4px}
+header,nav,footer {display:flex; align-items:center; gap:clamp(1.25rem,3.2vw,3.2rem)}
+header {padding:1.1rem 0; border-bottom:2px solid var(--blue)}
+.brand, h1 {font-family:ui-rounded, "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif}
+.brand {gap:.6rem; font-weight:900; font-size:1.9rem; line-height:1; letter-spacing:-.05em; color:var(--blue)}
+.brand img {width:2.6rem; border-radius:23%}
+nav {margin-left:auto}
+nav a,footer a {text-underline-offset:.4em; text-decoration-thickness:2px; text-decoration-color:var(--red)}
+nav a:hover,footer a:hover,nav a[aria-current] {text-decoration-line:underline}
+nav a[aria-current] {font-weight:700}
+.vh {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap}
+#picker:not([hidden]) {display:flex; align-items:center; position:relative; max-width:100%}
+#picker svg {position:absolute; left:0; pointer-events:none}
+select {min-width:0; color:inherit; cursor:pointer; background:transparent; border:0; font:inherit; min-height:44px; max-width:100%; padding-inline:1.44rem .22rem; field-sizing:content}
+main {flex:1; padding-block:clamp(2.45rem,5.6vw,5rem)}
+.studio,.policy {display:grid; align-content:start; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); column-gap:clamp(2.1rem,7vw,6.4rem)}
+p {font-size:1rem; color:var(--text); line-height:1.57}
+h1 {font-size:clamp(4.25rem,7.1vw,6.6rem); line-height:.96; letter-spacing:-.06em; font-weight:900; color:var(--blue); text-wrap:balance; margin-left:-.028em}
+h1:lang(zh),h1:lang(ja),h1:lang(ko) {line-height:1.15; font-weight:800; font-size:clamp(3.1rem,5.9vw,5.25rem); letter-spacing:-.05em}
+h1:lang(de) {hyphens:auto}
+.eyebrow {display:flex; flex-wrap:wrap; align-items:center; gap:.28rem .63rem; margin-bottom:1.25rem; font-size:.84rem; font-weight:650; color:var(--ink)}
+.eyebrow::before {content:""; width:.79rem; height:.79rem; border-radius:50%; background:var(--red)}
+.eyebrow span+span {border-left:1px solid var(--line); padding-left:.68rem; font-weight:500}
+.intro {color:var(--ink); font-size:clamp(1.13rem,1.8vw,1.34rem); line-height:1.46; letter-spacing:-.01em; margin-top:1.45rem; max-width:40ch}
+figure {grid-column:2;grid-row:1 / 4; width:100%; align-self:start; position:relative}
+figure img {width:100%; background:var(--paper); border-radius:2.6rem; aspect-ratio:4/5}
+.studio .answers {margin-top:1.95rem}
+details {border-top:1px solid var(--line)}
+summary {list-style:none; cursor:pointer; min-height:48px; display:flex; justify-content:space-between; align-items:center; gap:1em; padding:1rem 0}
+summary::-webkit-details-marker {display:none}
+summary,h2 {line-height:1.27; color:var(--ink); font-size:1.17rem; font-weight:690; letter-spacing:-.024em}
+summary::after {display:grid; place-items:center; content:"+"; font-size:1.44rem; font-weight:450; line-height:1; height:1.6rem; width:1.6rem; flex-shrink:0}
+details[open] summary {color:var(--blue)}
+details[open] summary::after {content:"−"}
+details[open] {padding-bottom:1.32rem}
+details:last-of-type {border-bottom:1px solid var(--line)}
+p+p,h2+p {margin-top:.59rem}
+.contact {margin-top:2.2rem}
+.email {color:var(--blue); text-decoration-line:underline; text-decoration-thickness:.09em; text-underline-offset:.2em; font-weight:620; line-height:1.45; margin-top:.28rem; max-width:100%}
+.policy {grid-template-columns:minmax(0,.94fr) minmax(0,1fr)}
+.policy h1 {font-size:clamp(3rem,5vw,4.65rem); line-height:1.05}
+.policy h1:is(:lang(zh),:lang(ja),:lang(ko)) {line-height:1.18}
+.policy section+section {margin-top:1.6rem; padding-top:1.6rem; border-top:1px solid var(--line)}
+footer {justify-content:space-between; border-top:1px solid var(--line); flex-wrap:wrap; padding-block:.8rem; font-size:.94rem}
+@media (max-width:48rem) {
+  .wrap {width:min(89%,34rem)}
+  header {display:grid; grid-template-columns:auto minmax(0,1fr); padding:.6rem 0 .2rem; gap:.2rem .75rem}
+  .brand {font-size:1.58rem}
+  .brand img {width:2.1rem}
+  #picker:not([hidden]) {justify-self:end; min-width:0; grid-column:2; grid-row:1}
+  nav {grid-column:1/-1; margin-left:0; gap:1.65rem}
+  main {padding:1.85rem 0 2.28rem}
+  .studio,.policy {grid-template-columns:minmax(0,1fr)}
+  h1,.policy h1 {font-size:clamp(2.9rem,12.6vw,4.4rem)}
+  h1:lang(zh),h1:lang(ja),h1:lang(ko) {font-size:clamp(2.3rem,10.2vw,3.7rem)}
+  .eyebrow {margin-bottom:.9rem}
+  .intro {margin-top:1.02rem}
+  figure {grid-column:1; grid-row:2; width:min(100%,21rem); justify-self:center; margin-top:1.55rem}
+  figure img {border-radius:1.68rem}
+  .answers {margin-top:1.84rem}
+}
+@media (max-width:23rem) {
+  .brand {font-size:1.42rem; gap:.45rem}
+  .brand img {width:1.92rem}
+  #picker svg {display:none}
+  select {font-size:.89rem; padding-inline-start:.1rem}
+  .eyebrow {font-size:.8rem}
+  .email {font-size:.96rem}
+}
